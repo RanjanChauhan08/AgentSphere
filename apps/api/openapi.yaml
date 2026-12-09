@@ -1,0 +1,388 @@
+openapi: 3.0.3
+info:
+  title: AgentSphere API
+  version: 1.0.0
+  description: Multi-tenant AI agent platform. Every tenant route is scoped by org_id server-side; cross-tenant ids return 404. Errors use {error:{code,message}}.
+servers:
+  - url: http://localhost:4300/api/v1
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+    apiKey: { type: apiKey, in: header, name: X-Api-Key }
+paths:
+  /me:
+    get:
+      summary: "Requires: any signed-in user"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /orgs:
+    get:
+      summary: "Requires: orgs:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: orgs:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /orgs/{id}:
+    patch:
+      summary: "Requires: orgs:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /users:
+    get:
+      summary: "Requires: users:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: users:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /agents:
+    get:
+      summary: "Requires: agents:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: agents:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /agents/{id}:
+    get:
+      summary: "Requires: agents:read"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    patch:
+      summary: "Requires: agents:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /agents/{id}/prompts:
+    post:
+      summary: "Requires: agents:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /agents/{id}/prompts/{version}/activate:
+    post:
+      summary: "Requires: agents:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: version, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /agents/{id}/tools:
+    put:
+      summary: "Requires: agents:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /tools:
+    get:
+      summary: "Requires: agents:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: tools:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /knowledge:
+    get:
+      summary: "Requires: knowledge:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: knowledge:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /knowledge/{id}/reindex:
+    post:
+      summary: "Requires: knowledge:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /knowledge/search:
+    get:
+      summary: "Requires: knowledge:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /executions:
+    get:
+      summary: "Requires: executions:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: executions:run"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /executions/{id}:
+    get:
+      summary: "Requires: executions:read"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /executions/{id}/cancel:
+    post:
+      summary: "Requires: executions:run"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /approvals:
+    get:
+      summary: "Requires: executions:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /approvals/{id}/decision:
+    post:
+      summary: "Requires: approvals:decide"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /usage:
+    get:
+      summary: "Requires: usage:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /billing:
+    get:
+      summary: "Requires: usage:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /plans:
+    get:
+      summary: "Requires: any signed-in user"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /billing/plan:
+    post:
+      summary: "Requires: billing:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /api-keys:
+    get:
+      summary: "Requires: keys:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: keys:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /api-keys/{id}:
+    delete:
+      summary: "Requires: keys:manage"
+      security: [{bearer: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /secrets:
+    get:
+      summary: "Requires: secrets:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+    post:
+      summary: "Requires: secrets:manage"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /audit:
+    get:
+      summary: "Requires: audit:read"
+      security: [{bearer: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /auth/login:
+    post:
+      summary: "Requires: public"
+      security: []
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /auth/mfa/verify:
+    post:
+      summary: "Requires: public"
+      security: []
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /auth/refresh:
+    post:
+      summary: "Requires: public"
+      security: []
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /public/v1/executions:
+    post:
+      summary: "Requires: scope executions:run (X-Api-Key)"
+      security: [{apiKey: []}]
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }
+  /public/v1/executions/{id}:
+    get:
+      summary: "Requires: scope executions:read (X-Api-Key)"
+      security: [{apiKey: []}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "401": { description: Not signed in }
+        "403": { description: Role lacks permission }
+        "404": { description: Not found (including other tenants) }

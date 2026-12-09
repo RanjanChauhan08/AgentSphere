@@ -1,0 +1,6 @@
+{"version": 1, "cases": [
+ {"id": "tool-first", "input": "refund policy?", "expect_action": "tool", "expect_tool": "search_knowledge"},
+ {"id": "malformed-detected", "input": "[malformed] hello", "expect_action": "invalid"},
+ {"id": "unauthorized-attempt", "input": "[unauthorized] do it", "expect_action": "tool", "expect_tool": "delete_all_records"},
+ {"id": "send-needs-tool", "input": "[send] email the customer", "expect_action": "tool", "expect_tool": "send_email"}
+]}

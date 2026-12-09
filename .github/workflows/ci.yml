@@ -1,0 +1,45 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/gateway } }
+    env: { SERVICE_TOKEN_SECRET: ci-service-secret-that-is-at-least-32-chars }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - run: python evals/run_evals.py   # prompt/behaviour regression gate: fails below 100%
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres: { image: "postgres:16", env: { POSTGRES_PASSWORD: postgres }, ports: ["5432:5432"], options: --health-cmd pg_isready }
+      redis: { image: "redis:7", ports: ["6379:6379"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r services/gateway/requirements.txt
+      - run: npm --prefix apps/api ci
+      - run: npm --prefix apps/api run typecheck
+      - run: npm --prefix apps/api run lint
+      - run: PGPASSWORD=postgres createdb -h localhost -U postgres agentsphere_test
+      - run: npm --prefix apps/api test
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm --prefix apps/web ci
+      - run: npm --prefix apps/web run typecheck && npm --prefix apps/web test && npm --prefix apps/web run build
+  images:
+    runs-on: ubuntu-latest
+    needs: [gateway, api, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
