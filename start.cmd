@@ -17,7 +17,7 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo AgentSphere is starting. Open http://localhost:3300  (login: owner@acme.test / Password123!)
+echo AgentSphere is starting. Open http://localhost:3400  (login: owner@acme.test / Password123!)
 echo First start takes a minute after this message while the database is prepared.
 echo Stop with:  docker compose down
 pause

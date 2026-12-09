@@ -1,5 +1,5 @@
 # AgentSphere local stack:  docker compose up --build   (or double-click start.cmd on Windows)
-# Web http://localhost:3300 | API http://localhost:4300 (docs at /docs) | Gateway is internal only.
+# Web http://localhost:3400 | API http://localhost:4400 (docs at /docs) | Gateway is internal only.
 # The defaults below are LOCAL DEMO values only; override them in .env for anything else.
 name: agentsphere
 
@@ -52,7 +52,7 @@ services:
   api:
     build: ./apps/api
     environment: *api-env
-    ports: ["127.0.0.1:4300:4000"]
+    ports: ["127.0.0.1:4400:4000"]
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
@@ -74,7 +74,7 @@ services:
       API_URL: http://api:4000
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-demo-jwt-secret-change-me-0123456789}
       SHOW_DEMO_ACCOUNTS: "true"
-    ports: ["127.0.0.1:3300:3000"]
+    ports: ["127.0.0.1:3400:3000"]
     depends_on: [api]
     restart: unless-stopped
 

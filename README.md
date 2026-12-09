@@ -4,10 +4,10 @@ Project 09 of the assessment pack. Organizations build **agents** (versioned pro
 
 ## Run it (Windows: double-click `start.cmd`)
 ```
-docker compose up -d --build     # first start ~2 min; then open http://localhost:3300
+docker compose up -d --build     # first start ~2 min; then open http://localhost:3400
 docker compose down              # stop
 ```
-Demo logins (password `Password123!`; owners and the platform admin also need the MFA code, which the demo prints on screen): `owner@acme.test`, `builder@acme.test`, `operator@acme.test`, `auditor@acme.test`, `owner@globex.test`, `platform@agentsphere.test`. API docs: http://localhost:4300/docs.
+Demo logins (password `Password123!`; owners and the platform admin also need the MFA code, which the demo prints on screen): `owner@acme.test`, `builder@acme.test`, `operator@acme.test`, `auditor@acme.test`, `owner@globex.test`, `platform@agentsphere.test`. API docs: http://localhost:4400/docs.
 
 Try in **Executions**: "What is the refund window?" → answered from Acme's knowledge, with a trace. `[send] email the customer` → pauses for approval. `[loop] go` → stopped by the step limit. `[unauthorized] go` → tool blocked. (These markers drive the mock model so failures can be reproduced on demand.)
 

@@ -55,3 +55,16 @@ export async function seed() {
   }
   return { orgs, ids };
 }
+
+// Run directly (`node dist/db/seed.js`, as the compose "migrate" service does).
+if (process.argv[1] && /seed\.(js|ts)$/.test(process.argv[1])) {
+  try {
+    await seed();
+    console.log('seed complete');
+  } catch (err) {
+    console.error((err as Error).message);
+    process.exitCode = 1;
+  } finally {
+    await pool.end();
+  }
+}
